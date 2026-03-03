@@ -7,7 +7,7 @@
 
 #start with this premade image (mcr.microsoft.com/dotnet/aspnet:8.0)
 # (mcr.microsoft.com/dotnet/aspnet:8.0) which is Microsofts .NET 8 runtime image for running ASP.NET apps
-FROM mcr.microsoft.com/donnet/aspnet:8.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 WORKDIR /app
 #container is listening on port 8080
 EXPOSE 8080
@@ -32,7 +32,7 @@ RUN dotnet build "ApiGateway.csproj" -c Release -o /app/build
 
 FROM build AS publish
 #dotnet publish produces the final runnable output for deployment 
-RUN dotnet publish 'ApiGateway.csproj' -c Release -o app/publish
+RUN dotnet publish "ApiGateway.csproj" -c Release -o /app/publish
 
 
 #STAGE 4: Final Production Image

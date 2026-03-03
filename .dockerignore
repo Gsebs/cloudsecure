@@ -1,0 +1,10 @@
+# Ignore the Mac compiled binaries
+bin/
+obj/
+
+# Ignore local environment files and logs
+.env
+*.log
+
+# Ignore VS Code specific folders
+.vscode/
